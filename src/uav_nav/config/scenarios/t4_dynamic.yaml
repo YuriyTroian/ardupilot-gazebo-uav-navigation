@@ -1,0 +1,13 @@
+# Т4: перешкода з'являється на шляху після початку польоту
+# (коли дрон віддалився від старту на distance_from_start метрів).
+# Координати перекриваються аргументами obstacle_x / obstacle_y launch-файлу.
+obstacle_injector:
+  ros__parameters:
+    enabled: true
+    model_name: dynamic_obstacle
+    x: -4.0
+    y: -1.0
+    distance_from_start: 1.5
+metrics_logger:
+  ros__parameters:
+    scenario: t4_dynamic

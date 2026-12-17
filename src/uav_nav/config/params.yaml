@@ -1,0 +1,92 @@
+# Параметри системи. Варіант 50: маршрут R08, алгоритм B (A*, діагональна евристика,
+# 8 сусідів, w = 1.0), безпечний відступ 0,5 м, гранична швидкість 0,7 м/с,
+# допустима похибка 0,20 м, згладжування до припинення змін.
+# Досліджуваний параметр: безпечний відступ (planner_node.safety_margin).
+# Усі часові значення - в секундах симуляційного часу.
+
+mission_manager:
+  ros__parameters:
+    use_sim_time: true
+    route_file: ""                 # порожньо -> config/route_R08.yaml із пакета
+    offset_sign: -1.0              # x_target = x0 + sign*dx (формули 3, 4)
+    takeoff_altitude: 1.5          # м
+    takeoff_altitude_tolerance: 0.15
+    goal_tolerance: 0.20           # допустима помилка досягнення точки, м
+    waypoint_settle_time: 1.0      # пауза з нульовою командою після точки
+    system_ready_timeout: 120.0
+    takeoff_timeout: 40.0
+    leg_timeout: 120.0             # на одну ділянку (включно з перебудовою)
+    mission_timeout: 600.0
+    no_path_timeout: 20.0          # без шляху довше - безпечне завершення
+    landing_timeout: 90.0
+    land_altitude_threshold: 0.15
+
+planner_node:
+  ros__parameters:
+    use_sim_time: true
+    variant: "B"                   # код алгоритму з таблиці 10 (A, B, C, D)
+    algorithm: ""                  # або явно: astar / dijkstra
+    neighbors: 8
+    heuristic: diagonal
+    weight: 1.0
+    safety_margin: 0.5             # базовий безпечний відступ, м (>= 0.3)
+    smoothing_mode: until_converged   # off | one_iteration | until_converged
+    unknown_blocked: false
+    unknown_penalty: 0.5
+    start_search_radius: 1.0
+    occupied_threshold: 50
+    map_topic: /map
+    replan_wait_timeout: 12.0      # очікування оновлення карти після блокування
+
+path_follower:
+  ros__parameters:
+    use_sim_time: true
+    max_speed: 0.7                 # базова гранична швидкість, м/с (0,3..1,0)
+    min_speed: 0.12
+    speed_gain: 0.8
+    goal_tolerance: 0.20
+    switch_radius: 0.35            # перемикання проміжних точок шляху
+    control_rate: 10.0
+    stop_distance: 0.45            # зупинка, якщо LiDAR бачить перешкоду ближче
+    stop_sector_half_width: 0.45   # рад, сектор уздовж напрямку руху
+    pose_timeout: 1.0
+    pose_source: topic             # topic (SLAM через pose_publisher) | odom
+
+pose_publisher:
+  ros__parameters:
+    use_sim_time: true
+    rate: 20.0
+    max_tf_age: 1.0
+
+safety_monitor:
+  ros__parameters:
+    use_sim_time: true
+    critical_distance: 0.25
+    scan_timeout: 4.0
+    odometry_timeout: 4.0
+    pose_timeout: 10.0             # поза SLAM не оновлюється довше - безпечна посадка
+    check_rate: 5.0
+
+metrics_logger:
+  ros__parameters:
+    use_sim_time: true
+    output_dir: ""                 # порожньо -> ~/uav_nav_runs
+    run_name: "run"
+    parameter_name: safety_margin
+    parameter_value: 0.5
+    scenario: t2_baseline
+    min_valid_range: 0.12
+    max_valid_range: 10.0
+
+obstacle_injector:
+  ros__parameters:
+    use_sim_time: true
+    enabled: false
+    world_name: arena
+    model_name: added_obstacle
+    x: -4.0
+    y: -1.0
+    size_x: 0.6
+    size_y: 0.6
+    height: 3.0
+    distance_from_start: -1.0      # < 0: створити одразу після старту; >= 0: за пройденою відстанню, м

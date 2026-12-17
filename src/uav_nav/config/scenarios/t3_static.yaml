@@ -1,0 +1,11 @@
+# Т3: статична перешкода створюється до зльоту на першій ділянці маршруту
+obstacle_injector:
+  ros__parameters:
+    enabled: true
+    model_name: static_obstacle
+    x: -3.0
+    y: -0.7
+    distance_from_start: -1.0
+metrics_logger:
+  ros__parameters:
+    scenario: t3_static

@@ -1,0 +1,7 @@
+# Т2: маршрут без додаткової перешкоди
+obstacle_injector:
+  ros__parameters:
+    enabled: false
+metrics_logger:
+  ros__parameters:
+    scenario: t2_baseline

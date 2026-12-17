@@ -1,0 +1,37 @@
+# Артефакти збирання ROS 2 / colcon (створюються поза репозиторієм, але про всяк випадок)
+build/
+install/
+log/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Файли, які створює ArduPilot SITL у поточному каталозі
+*.bin
+*.tlog
+*.tlog.raw
+*.parm
+eeprom.bin
+logs/
+LASTLOG.TXT
+terrain/
+mav.*
+
+# Редактори та система
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Результати запусків створюються скриптами локально; матеріали звіту не входять до репозиторію
+experiments/
+docs/
+*.docx
+*.pdf
+*.pptx
